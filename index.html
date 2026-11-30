@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba PHP</title>
+    <link rel="stylesheet" href="frontend/css/bootstrap.min.css">
+</head>
+<body>
+    <h1>Floristeria</h1>
+    <br>
+    <div id="mensaje" class="msg"></div>
+    <br>
+    <h4>DATOS:</h4>
+    <form id="formulario" class="form-control d-flex justify-content-center">
+        <input class="form-control" type="hidden" id="id">
+        <h5>   Nombre:</h5>
+        <input class="form-control w-16" type="text" id="Nombre" placeholder="Nombre" required>
+        <h5>   Tipo:</h5>
+        <input class="form-control w-16" type="text" id="Tipo" placeholder="tipo" required>
+        <h5>   Stock:</h5>
+        <input class="form-control w-16" type="text" id="Stock" placeholder="0">
+        <h5>   Precio:</h5>
+        <input class="form-control w-16" type="text" id="Precio" placeholder="0">
+        <button type="submit" class="btn-solid btn-styled theme-primary w-20">Guardar</button>
+    </form>
+    <br>
+    <h4>Acciones</h4>
+        
+    <br>
+
+    <table class="table table-striped table-hover mt-3">
+        <thead>
+            <tr class="text-center">
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Tipo</th>
+            <th>Editar</th>
+            </tr>
+        </thead>
+        <tbody id="tabla" class="table table-striped table-hover mt-3 text-center"></tbody>
+    </table>
+
+    <script src="frontend/js/app.js"></script>
+    <script type="module" src="frontend/js/bootstrap.bundle.min.js"></script>
+    <script src="frontend/js/sweetalert2.all.min.js"></script>
+</body>
+</html>
