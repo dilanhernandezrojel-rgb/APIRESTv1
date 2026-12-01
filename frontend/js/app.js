@@ -50,8 +50,8 @@ function mostrarMensaje(texto, tipo = 'ok') {
      * Wrapper de fetch con async/await.
      * Lanza error si la respuesta HTTP no es OK o si el backend devuelve { error }.
      */
-async function pedir(url, opciones = {}) {
-    const res = await fetch(url, opciones);
+async function pedir(opciones = {}) {
+    const res = await fetch("https://apirestv1.atwebpages.com/API/conexion.php", opciones);;
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
