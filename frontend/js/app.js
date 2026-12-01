@@ -14,7 +14,7 @@
 async function cargarDB() {
     try {
         const respuesta = await fetch(
-            "apirestv1.atwebpages.com/api/conexion.php"
+            "apirestv1.atwebpages.com/API/conexion.php"
         );
 
         if (!respuesta.ok) {
