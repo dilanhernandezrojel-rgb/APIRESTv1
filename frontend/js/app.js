@@ -10,6 +10,29 @@
     const $mensaje    = document.getElementById('mensaje');
     const $tipo       = document.getElementById('Tipo');
 
+
+async function cargarDB() {
+    try {
+        const respuesta = await fetch(
+            "apirestv1.atwebpages.com/api/productos.php"
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("Error al consultar productos");
+        }
+
+        const productos = await respuesta.json();
+
+        console.log(productos);
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+cargarDB();
+
+
     // ── Helpers ──
 function escapar(str) {
     const div = document.createElement('div');
