@@ -21,7 +21,7 @@ async function cargarDB() {
             throw new Error("Error al consultar productos");
         }
 
-        const productos = await respuesta.json();
+        const flores = await flores.json();
 
         console.log(productos);
 
