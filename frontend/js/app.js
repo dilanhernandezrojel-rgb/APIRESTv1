@@ -13,9 +13,7 @@
 
 async function cargarDB() {
     try {
-        const respuesta = await fetch(
-            "apirestv1.atwebpages.com/api/conexion.php"
-        );
+        const respuesta = await fetch("https://apirestv1.atwebpages.com/API/conexion.php");
 
         if (!respuesta.ok) {
             throw new Error("Error al consultar productos");
@@ -51,7 +49,7 @@ function mostrarMensaje(texto, tipo = 'ok') {
      * Lanza error si la respuesta HTTP no es OK o si el backend devuelve { error }.
      */
 async function pedir(opciones = {}) {
-    const res = await fetch("/home/www/apirestv1.atwebpages.com/api/conexion.php", opciones);
+    const res = await fetch("https://apirestv1.atwebpages.com/API/conexion.php", opciones);
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
