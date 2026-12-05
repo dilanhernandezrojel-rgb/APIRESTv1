@@ -11,17 +11,23 @@
     const $tipo       = document.getElementById('Tipo');
 
 
+
+
 async function cargarDB() {
     try {
-        const respuesta = await fetch("https://apirestv1.atwebpages.com/API/conexion.php");
+        const respuesta = await fetch(
+            "https://apirestv1.atwebpages.com/API/listar.php"
+        );
 
         if (!respuesta.ok) {
-            throw new Error("Error al consultar productos");
+            throw new Error(
+                `Error HTTP: ${respuesta.status}`
+            );
         }
 
-        const flores = await flores.json();
+        const flores = await respuesta.json();
 
-        console.log(productos);
+        console.log(flores);
 
     } catch (error) {
         console.error(error);
