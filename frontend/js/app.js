@@ -13,10 +13,11 @@
 
 
 
+
 async function cargarDB() {
     try {
         const respuesta = await fetch(
-            "https://apirestv1.atwebpages.com/API/listar.php"
+            "https://apirestv1.atwebpages.com/listar.php"
         );
 
         if (!respuesta.ok) {
