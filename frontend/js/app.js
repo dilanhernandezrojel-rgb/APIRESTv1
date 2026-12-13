@@ -142,7 +142,7 @@ async function eliminar(idFlor) {
         await cargarFloress();   // refresca la tabla
     } catch (err) {
     }
-    await cargarFloress();
+    await cargarFlores();
 }
 
 // ── Eventos ──
