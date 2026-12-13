@@ -103,7 +103,7 @@ async function guardar(evento) {
         await cargarFlores();
     } catch (err) {
     }
-    await cargarFloress();
+    await cargarFlores();
 }
 
 // ── EDITAR (cargar en formulario) ──
