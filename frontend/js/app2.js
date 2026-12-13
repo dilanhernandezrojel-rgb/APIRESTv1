@@ -132,6 +132,7 @@ function eliminar(idFlor) {
     })
     .catch(err => {
     });
+    
 }
 
 // ── EVENTOS ──
