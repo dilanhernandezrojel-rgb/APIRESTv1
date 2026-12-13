@@ -139,7 +139,7 @@ async function eliminar(idFlor) {
             text: "El registro se ha eliminado.",
             icon: "success"
         });
-        await cargarFloress();   // refresca la tabla
+        await cargarFlores();   // refresca la tabla
     } catch (err) {
     }
     await cargarFlores();
