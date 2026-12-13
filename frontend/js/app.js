@@ -11,7 +11,6 @@ const $id         = document.getElementById('id');
 const $nombre     = document.getElementById('Nombre');
 const $precio     = document.getElementById('Precio');
 const $stock      = document.getElementById('Stock');
-const $mensaje    = document.getElementById('mensaje');
 const $tipo       = document.getElementById('Tipo');
 
 // ── Helpers ──
@@ -19,12 +18,6 @@ function escapar(str) {
     const div = document.createElement('div');
     div.textContent = str ?? '';
     return div.innerHTML;
-}
-
-function mostrarMensaje(texto, tipo = 'ok') {
-    $mensaje.textContent = texto;
-    $mensaje.className = 'msg ' + tipo;
-    setTimeout(() => { $mensaje.className = 'msg'; }, 3000);
 }
 
 // ── Wrapper de fetch ──
@@ -48,14 +41,14 @@ async function pedir(url, opciones = {}) {
 }
 
 // ── LISTAR ──
-async function cargarUsuarios() {
+async function cargarFlores() {
     try {
         // Usamos la URL completa de AwardSpace
         const flores = await pedir(API + 'listar.php');
         $tabla.innerHTML = '';
 
         if (flores.length === 0) {
-            $tabla.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#888">Sin usuarios</td></tr>`;
+            $tabla.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#888">Sin flores</td></tr>`;
             return;
         }
 
@@ -105,12 +98,12 @@ async function guardar(evento) {
             body: JSON.stringify(datos)
         });
 
-        mostrarMensaje(id ? 'Usuario actualizado' : 'Usuario creado', 'ok');
+        mostrarMensaje(id ? 'Flor actualizada' : 'Flor creada', 'ok');
 
         $form.reset();
         $id.value = '';
 
-        await cargarUsuarios();
+        await cargarFloress();
     } catch (err) {
         mostrarMensaje('Error al guardar: ' + err.message, 'err');
     }
@@ -149,7 +142,7 @@ async function eliminar(idFlor) {
             text: "El registro se ha eliminado.",
             icon: "success"
         });
-        await cargarUsuarios();   // refresca la tabla
+        await cargarFloress();   // refresca la tabla
     } catch (err) {
         mostrarMensaje('Error al eliminar: ' + err.message, 'err');
     }
@@ -160,5 +153,5 @@ $form.addEventListener('submit', guardar);
 
 // ── Arranque ──
 (async () => {
-    await cargarUsuarios();
+    await cargarFloress();
 })();
