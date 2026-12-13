@@ -100,7 +100,7 @@ async function guardar(evento) {
         $form.reset();
         $id.value = '';
 
-        await cargarFloress();
+        await cargarFlores();
     } catch (err) {
     }
     await cargarFloress();
