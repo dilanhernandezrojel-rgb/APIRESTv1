@@ -7,7 +7,6 @@ const $id         = document.getElementById('id');
 const $nombre     = document.getElementById('Nombre');
 const $precio     = document.getElementById('Precio');
 const $stock      = document.getElementById('Stock');
-const $mensaje    = document.getElementById('mensaje');
 const $tipo       = document.getElementById('Tipo');
 
 // ── Helpers ──
@@ -15,12 +14,6 @@ function escapar(str) {
     const div = document.createElement('div');
     div.textContent = str ?? '';
     return div.innerHTML;
-}
-
-function mostrarMensaje(texto, tipo = 'ok') {
-    $mensaje.textContent = texto;
-    $mensaje.className = 'msg ' + tipo;
-    setTimeout(() => { $mensaje.className = 'msg'; }, 3000);
 }
 
 // ── Wrapper Axios ──
@@ -69,7 +62,6 @@ async function cargarUsuarios() {
             $tabla.appendChild(tr);
         }
     } catch (err) {
-        mostrarMensaje('Error al cargar: ' + err.message, 'err');
     }
 }
 
@@ -94,12 +86,11 @@ async function guardar(evento) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(datos)
         });
-        mostrarMensaje(id ? 'Usuario actualizado ✅' : 'Usuario creado ✅', 'ok');
         $form.reset();
         $id.value = '';
         await cargarUsuarios();
     } catch (err) {
-        mostrarMensaje('Error al guardar: ' + err.message, 'err');
+
     }
 }
 
@@ -137,7 +128,6 @@ async function eliminar(idFlor) {
         });
         await cargarUsuarios();
     } catch (err) {
-        mostrarMensaje('Error al eliminar: ' + err.message, 'err');
     }
 }
 
@@ -148,3 +138,6 @@ $form.addEventListener('submit', guardar);
 (async () => {
     await cargarUsuarios();
 })();
+
+
+// ── ARRANQUE ──
