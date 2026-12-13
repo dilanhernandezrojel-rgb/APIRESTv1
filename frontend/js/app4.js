@@ -4,13 +4,13 @@ import { getFirestore, collection, getDocs, addDoc, doc, updateDoc, deleteDoc } 
 
 // ── 2. CONFIGURACIÓN DE FIREBASE ──
 const firebaseConfig = {
-  apiKey: "AIzaSyCvv8lI6ufIMzgFhoXZBgyIBxrW4JqFPCs",
-  authDomain: "pruebaapi-4c6e4.firebaseapp.com",
-  projectId: "pruebaapi-4c6e4",
-  storageBucket: "pruebaapi-4c6e4.firebasestorage.app",
-  messagingSenderId: "155300465293",
-  appId: "1:155300465293:web:fd1f88ab5f3623d7ad70c4",
-  measurementId: "G-EKLX0QQ97Z"
+    apiKey: "AIzaSyCvv8lI6ufIMzgFhoXZBgyIBxrW4JqFPCs",
+    authDomain: "pruebaapi-4c6e4.firebaseapp.com",
+    projectId: "pruebaapi-4c6e4",
+    storageBucket: "pruebaapi-4c6e4.firebasestorage.app",
+    messagingSenderId: "155300465293",
+    appId: "1:155300465293:web:fd1f88ab5f3623d7ad70c4",
+    measurementId: "G-EKLX0QQ97Z"
 };
 
 // ── 3. INICIALIZACIÓN ──
