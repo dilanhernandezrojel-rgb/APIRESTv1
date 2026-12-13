@@ -8,7 +8,6 @@ const $id         = document.getElementById('id');
 const $nombre     = document.getElementById('Nombre');
 const $precio     = document.getElementById('Precio');
 const $stock      = document.getElementById('Stock');
-const $mensaje    = document.getElementById('mensaje');
 const $tipo       = document.getElementById('Tipo');
 
 // ── HELPERS ──
@@ -16,12 +15,6 @@ function escapar(str) {
     const div = document.createElement('div');
     div.textContent = str ?? '';
     return div.innerHTML;
-}
-
-function mostrarMensaje(texto, tipo = 'ok') {
-    $mensaje.textContent = texto;
-    $mensaje.className = 'msg ' + tipo;
-    setTimeout(() => { $mensaje.className = 'msg'; }, 3000);
 }
 
 // ── WRAPPER DE FETCH CON PROMESAS ──
@@ -71,7 +64,6 @@ function cargarUsuarios() {
             }
         })
         .catch(err => {
-            mostrarMensaje('Error al cargar: ' + err.message, 'err');
         });
 }
 
@@ -96,13 +88,11 @@ function guardar(evento) {
         body: JSON.stringify(datos)
     })
     .then(() => {
-        mostrarMensaje(id ? 'Usuario actualizado ✅' : 'Usuario creado ✅', 'ok');
         $form.reset();
         $id.value = '';
         return cargarUsuarios(); // Encadena la recarga
     })
     .catch(err => {
-        mostrarMensaje('Error al guardar: ' + err.message, 'err');
     });
 }
 
@@ -141,7 +131,6 @@ function eliminar(idFlor) {
         }).then(() => cargarUsuarios()); // Encadena la recarga
     })
     .catch(err => {
-        mostrarMensaje('Error al eliminar: ' + err.message, 'err');
     });
 }
 
