@@ -153,5 +153,5 @@ $form.addEventListener('submit', guardar);
 
 // ── Arranque ──
 (async () => {
-    await cargarFloress();
+    await cargarFlores();
 })();
