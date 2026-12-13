@@ -69,7 +69,6 @@ async function cargarFlores() {
             $tabla.appendChild(tr);
         }
     } catch (err) {
-        mostrarMensaje('Error al cargar: ' + err.message, 'err');
     }
 }
 
@@ -98,14 +97,11 @@ async function guardar(evento) {
             body: JSON.stringify(datos)
         });
 
-        mostrarMensaje(id ? 'Flor actualizada' : 'Flor creada', 'ok');
-
         $form.reset();
         $id.value = '';
 
         await cargarFloress();
     } catch (err) {
-        mostrarMensaje('Error al guardar: ' + err.message, 'err');
     }
 }
 
@@ -144,7 +140,6 @@ async function eliminar(idFlor) {
         });
         await cargarFloress();   // refresca la tabla
     } catch (err) {
-        mostrarMensaje('Error al eliminar: ' + err.message, 'err');
     }
 }
 
