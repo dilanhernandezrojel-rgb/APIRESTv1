@@ -103,6 +103,7 @@ async function guardar(evento) {
         await cargarFloress();
     } catch (err) {
     }
+    await cargarFloress();
 }
 
 // ── EDITAR (cargar en formulario) ──
@@ -141,6 +142,7 @@ async function eliminar(idFlor) {
         await cargarFloress();   // refresca la tabla
     } catch (err) {
     }
+    await cargarFloress();
 }
 
 // ── Eventos ──
